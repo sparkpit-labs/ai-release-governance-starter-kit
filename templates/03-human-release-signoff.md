@@ -1,6 +1,6 @@
 # DECISION: <APPROVE | HOLD | REJECT>
 
-> **Authority Notice:** Only an eligible **non-author human maintainer** may complete this production release authorization. Neither a green build nor an independent review grants release authority. An author cannot independently approve their own contribution (if a solo human personally authored the change and no independent human approver is available, record that limitation and keep release on `HOLD`). A blank, contradictory, or incomplete decision is treated as `HOLD`.
+> **Authority Notice:** Only an eligible **non-author human maintainer** may complete this production release authorization. Neither a green build, passing public hygiene, passing hosted CI, nor an independent review grants release authority. Non-author approval is unconditional: an author can never independently approve their own contribution (if a solo human personally authored the change and no eligible independent human approver is available, record that limitation and keep release on `HOLD`). A blank, contradictory, or incomplete decision is treated as `HOLD`.
 
 ## Release Decision Summary
 
@@ -15,24 +15,28 @@
 | **Code Review Outcome** | `PASS` / `CHANGES REQUIRED` / `INSUFFICIENT EVIDENCE` |
 | **Required Verification** | `COMPLETE` / `INCOMPLETE` / `FAILED` |
 | **Unresolved Release Blockers** | `NONE` / `<List blocker IDs>` |
+| **Public Hygiene Verification (`06`)** | `PASS` / `FAIL` / `INCOMPLETE` / `NOT APPLICABLE (Private Only)` *(advisory privacy/hygiene check only; never authorizes push, PR, merge, or release)* |
+| **Public Push / PR Authorization** | `AUTHORIZED` / `HELD` / `NOT APPLICABLE` *(separate human grant; allows opening a PR / running hosted CI without authorizing merge or release)* |
+| **Hosted Verification (Post-PR CI)** | `PASS` / `FAIL` / `NOT RUN` / `NOT APPLICABLE` *(passing CI never authorizes merge or release)* |
+| **Public Merge Authorization** | `AUTHORIZED` / `HELD` / `REJECTED` / `NOT APPLICABLE` *(separate non-author human grant; distinct from final tagging/distribution)* |
 | **Production Release** | `APPROVE` / `HOLD` / `REJECT` |
 | **Verification Environment** | `<Platform(s) — Isolated Non-Production Test / CI>` |
 | **Intended Deployment Environment** | `<Platform(s) — PRODUCTION>` |
-| **Passed Checks** | `<e.g., T-01, T-02, T-03>` |
-| **Failed or Missing Checks** | `<e.g., T-04 (NOT RUN)>` |
+| **Independently Verified Checks** | `<e.g., T-01, T-02, T-03>` |
+| **Failed, Missing, or Builder-Only Checks** | `<e.g., T-04 (NOT RUN), RB-01 (NOT RUN)>` |
 | **Previous Known-Good Version** | `<vX.Y.Z-prev>` |
-| **Rollback Test Result** | `PASS` / `FAIL` / `NOT RUN` *(rollback must be tested before release approval with recorded evidence; `NOT RUN` or `FAIL` means `HOLD`)* |
+| **Rollback Test Result (`RB-01`)** | `PASS` / `FAIL` / `NOT RUN` / `NOT VERIFIED` *(rollback must be tested and independently verified before release approval with recorded evidence; `FAIL`, `NOT RUN`, or `NOT VERIFIED` means `HOLD`)* |
 | **Human Approver (Non-Author)** | `<Eligible Human Approver Full Name>` |
 | **Decision Date** | `YYYY-MM-DD` |
 
 ## Mandatory Production Approval Eligibility Rule
 Applies identically to **both** the initial decision above and any append-only subsequent decision below. **`APPROVE` is permitted ONLY when ALL seven conditions are met:**
 1. `Code Review` = `PASS`.
-2. `Required Verification` = `COMPLETE`.
+2. `Required Verification` = `COMPLETE` (builder-reported-only counts without independent inspection do not satisfy this condition).
 3. Every required check (`T-01`–`T-N`) = `PASS` (zero `FAIL`, `NOT RUN`, or `NOT VERIFIED`).
-4. Zero unresolved release blockers.
+4. Zero unresolved release blockers (and for public surfaces, **Public Hygiene Verification** in `06-public-publishing-checklist.md` = `PASS` for the exact outgoing candidate and metadata).
 5. Confirmed exact candidate identity (40-char commit SHA, filename, 64-char SHA-256, build reference).
-6. Tested rollback readiness: rollback must be tested before release approval, with the known-good artifact identity, triggers, recovery steps, test result (`PASS`), and evidence recorded (`NOT RUN` or `FAIL` means `HOLD`).
+6. Tested rollback readiness (`RB-01`): rollback must be tested and independently verified before release approval, with the known-good artifact identity, triggers, recovery steps, test result (`PASS`), and evidence recorded (`FAIL`, `NOT RUN`, or `NOT VERIFIED` means `HOLD`).
 7. Independent non-author review completed and eligible non-author human approver signs.
 
 **If any condition is unmet, `APPROVE` is unavailable—record `HOLD` or `REJECT` as appropriate.**
@@ -54,15 +58,15 @@ Applies identically to **both** the initial decision above and any append-only s
 <64-char-artifact-sha256>
 ```
 
-**Verification Environment:** `<Platform(s) — Isolated Non-Production Test / CI>`  
-**Intended Deployment Environment:** `<Platform(s) — PRODUCTION>`
+- **Verification Environment:** `<Platform(s) — Isolated Non-Production Test / CI>`
+- **Intended Deployment Environment:** `<Platform(s) — PRODUCTION>`
 
 ## Decision Rationale
-<2–4 sentences explaining why this exact candidate is approved, held, or rejected. Explicitly state whether merging, tagging, or publishing is authorized or prohibited.>
+<2–4 sentences explaining why this exact candidate is approved, held, or rejected. Explicitly state whether public branch push / PR submission, merging, tagging, or distribution is authorized or prohibited.>
 
 ## Conditions to Reconsider HOLD (Required if HOLD)
 1. `<Exact missing test(s) to execute in the isolated Verification Environment against the exact candidate artifact verified by its full 64-char SHA-256>`
-2. `<Exact pre/post checks, rollback recovery test (if NOT RUN or FAIL), and raw evidence records required>`
+2. `<Exact pre/post checks, rollback recovery test RB-01 (if FAIL, NOT RUN, or NOT VERIFIED), hosted CI checks (if PR separately authorized), public-hygiene re-check for outgoing PR/release metadata, and raw evidence records required>`
 3. **Independent Verification Before Human Reconsideration:**
    - **If candidate bytes are unchanged AND prior `Code Review` is already `PASS` with missing verification as the sole issue:** Submit the new raw evidence to the Independent Reviewer to complete the **Append-Only Evidence Addendum** in `<REV-ID>`.
    - **If prior `Code Review` is `CHANGES REQUIRED` or `INSUFFICIENT EVIDENCE`:** Do **not** use an evidence-only addendum; resolve findings and complete a fresh independent review.
@@ -93,8 +97,8 @@ SHA-256 (64-char):
   2. Restore the verified `<vX.Y.Z-prev>` download after confirming its 64-char SHA-256 matches above.
   3. Preserve current user data before recovery; provide clear downgrade and backup-restoration instructions.
   4. For source rollback on the main branch, create a forward `git revert` commit for a new patch release (`<vX.Y.Z+1>`).
-- **Rollback Test Rule:** Rollback must be tested before release approval. Record the result (`PASS` / `FAIL` / `NOT RUN`) and evidence below; `NOT RUN` or `FAIL` means `HOLD`.
-- **Rollback Test Result:** `PASS` / `FAIL` / `NOT RUN`
+- **Rollback Test Rule (`RB-01`):** Rollback must be tested and independently verified before release approval. Record the result (`PASS` / `FAIL` / `NOT RUN` / `NOT VERIFIED`) and evidence below; `FAIL`, `NOT RUN`, or `NOT VERIFIED` means `HOLD`.
+- **Rollback Test Result:** `PASS` / `FAIL` / `NOT RUN` / `NOT VERIFIED`
 - **Rollback Test Procedure & Evidence:** `<Verify restored installer 64-char SHA-256 and confirm clean launch, data access, and preserved settings on an isolated test profile. Record test date, verification environment, observed outcome, and evidence reference here (and in the replacement candidate's work order and independent review after any rebuild).>`
 
 ## Human Approver Signature
@@ -116,7 +120,9 @@ SHA-256 (64-char):
   - **Required Verification Outcome:** `COMPLETE` / `INCOMPLETE` / `FAILED`
   - **Every Required Check (`T-01`–`T-N`) = `PASS`:** `YES` / `NO`
   - **Unresolved Release Blockers:** `NONE` / `<List>`
-  - **Rollback Test Result (`PASS` required; `NOT RUN` or `FAIL` means `HOLD`):** `PASS` / `FAIL` / `NOT RUN` *(Evidence ref: `<Ref>`)*
+  - **Public Hygiene Verification (`06`, if public):** `PASS` / `NOT APPLICABLE (Private Only)`
+  - **Public Merge Authorization (if separate):** `AUTHORIZED` / `HELD` / `NOT APPLICABLE`
+  - **Rollback Test Result (`RB-01`; `PASS` required; `FAIL`, `NOT RUN`, or `NOT VERIFIED` means `HOLD`):** `PASS` / `FAIL` / `NOT RUN` / `NOT VERIFIED` *(Evidence ref: `<Ref>`)*
 - **Rationale:** `<Why HOLD is lifted or maintained>`
 
 `Signed: <Eligible Human Approver Full Name> | YYYY-MM-DD`
