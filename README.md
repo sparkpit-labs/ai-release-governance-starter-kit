@@ -119,7 +119,8 @@ private-governance/
         └── candidate-02/
             ├── 01-work-order.md
             ├── 02-independent-review.md
-            └── 03-human-release-signoff.md
+            ├── 03-human-release-signoff.md
+            └── 06-public-publishing-checklist.md
 ```
 
 Maintainers may instead store records in a private documentation repository, private shared workspace, or internal tracker when visibility and retention fit the project. Keep sensitive logs, credentials, internal agent handoff signatures, local paths, and restricted evidence outside public repositories; reference them without copying confidential contents into public records.
@@ -207,6 +208,8 @@ Otherwise, `APPROVE` is unavailable—the decision must remain `HOLD` or `REJECT
 
 For a same-commit rebuild, source-only test evidence may be carried forward **only** when relevant source, dependency, and test inputs are confirmed unchanged and the independent reviewer records that justification in the new candidate's review. If the impact cannot be established, repeat the complete required test set.
 
+**Gate 4 Merge-Commit Identity Rule:** When Gate 4 merges an approved PR via a standard PR merge commit that preserves the exact reviewed candidate commit as parent and produces an **identical Git tree SHA** with zero file or artifact byte changes, record both the reviewed commit SHA and the merge commit SHA (verifying identical tree SHA and approved merge-commit metadata) without needing a code re-review. If Gate 4 alters the Git tree SHA, changes any file or artifact SHA-256, or uses a squash or rebase that does not preserve the reviewed commit identity (even if the Git tree SHA is identical), treat the result as a **new candidate** (`candidate-02/`) and verify/re-review before Gate 5.
+
 **A different SHA-256 always invalidates the previous artifact authorization.** Never overwrite an earlier candidate's decision, and never move or delete historical release tags during rollback.
 
 ---
@@ -215,7 +218,7 @@ For a same-commit rebuild, source-only test evidence may be carried forward **on
 
 - **AI Session Startup ([00-ai-session-startup.md](templates/00-ai-session-startup.md)):** Drop the compact rule block into `AGENTS.md`, assistant instruction files, or fresh chats so assistants read current procedures, active holds, active deviations, logbooks, and work orders before touching files, verify deliverables by readback + SHA-256, and never self-approve.
 - **Project Logbook & Handoffs ([04-project-logbook-and-handoff.md](templates/04-project-logbook-and-handoff.md)):** Maintain an append-only history across chats and tools, keep a live snapshot of active holds, deviations, and work orders at the top, distinguish prepared vs. verified vs. pending items, and confirm handoff receipt.
-- **Operating Procedures & Change Control ([05-operating-procedures-and-change-control.md](templates/05-operating-procedures-and-change-control.md)):** Govern changes to the rules themselves with an Active Holds / Stop Orders banner, unconditional non-author approval, a 4-vector Impact Study requiring independent `PASS` on both study and wording before promotion, semantic versioning, and bounded emergency deviations requiring explicit prior written non-author human authorization (max 7 calendar days, auto-terminating with zero grace period, and never waiving non-author approval, independent review, active Stop Orders/Holds, secret/privacy controls, human release authority, or immutable history).
+- **Operating Procedures & Change Control ([05-operating-procedures-and-change-control.md](templates/05-operating-procedures-and-change-control.md)):** Govern changes to the rules themselves with an Active Holds / Stop Orders banner, unconditional non-author approval, a 4-vector Impact Study requiring independent `PASS` on both study and wording before promotion, semantic versioning, and bounded emergency deviations requiring explicit prior written non-author human authorization (max 7 calendar days, auto-terminating with zero grace period, and never waiving non-author approval, independent review, active Stop Orders/Holds, secret/privacy controls, human release authority, the seven Mandatory Production Approval Eligibility conditions, tested rollback `RB-01`, or immutable history).
 - **Public Publishing & Privacy Hygiene ([06-public-publishing-checklist.md](templates/06-public-publishing-checklist.md)):** Audit commit author/committer identities, tests/fixtures/generated files, private-to-public boundaries, and Stop-and-Report-Privately rules under a fail-closed check model (`PASS` / `FAIL` / `INCOMPLETE` / justified `N/A`) while keeping five public gates strictly separate: Pre-Push Hygiene Verification, Push / PR Authorization, Hosted Verification, Merge Authorization, and Final Release Sign-Off.
 
 ---
@@ -231,6 +234,6 @@ To stay lightweight and portable for solo maintainers and small teams, this kit 
 - **Contributing:** See [CONTRIBUTING.md](CONTRIBUTING.md) for how to propose template or example improvements.
 - **Changelog:** See [CHANGELOG.md](CHANGELOG.md) for version history.
 - **Attribution:** Prepared by the Spark Pit Labs Team.
-- **Fictional Example & Testing Scope:** The `examples/spl-cinderleaf-v1.5.0/` records are a 100% synthetic illustration—no real application, installer, production deployment, or timed human usability study is represented.
+- **Fictional Example & Testing Scope:** The `examples/spl-cinderleaf-v1.5.0/` records are a 100% synthetic illustration—no real application, installer, production deployment, or timed human usability study of this kit or its examples is represented.
 - **No Legal or Compliance Warranty:** These plain-Markdown templates are lightweight engineering workflow aids provided as-is; they are not legal, regulatory, or security compliance advice.
 - **License:** [MIT](LICENSE) applies to the starter kit files in this repository only.

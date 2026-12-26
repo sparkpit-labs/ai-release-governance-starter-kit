@@ -98,7 +98,7 @@ SPL-Cinderleaf-1.5.0-rc1-win-x64.exe
 - **Gaps, Missing Checks & Known Risks:**
   - `T-04` (`NOT RUN`): Windows 11 upgrade migration has not been executed end-to-end; pre-install vs. post-migration custom settings preservation and notebook access remain unverified on the compiled Windows installer.
   - `RB-01` (`NOT RUN`): Downgrade recovery to `v1.4.2` and restoration of `settings.json.v142.bak` have not been tested on a migrated profile.
-- **Public-Surface Impact:** `Public Repo / Public Release` — Pre-Push Public Hygiene Verification (`06-public-publishing-checklist.md`) recorded `PASS` for the local candidate tree and commits `9d12a40b6713e8fc42a915d680e37b24c105fa86..c84e2b1f09a763d548e210bcf671a325d9840e76` (advisory hygiene check only; PR submission, hosted CI, merge, and release remain separately `HELD` / `NOT RUN`).
+- **Public-Surface Impact:** `Public Repo / Public Release` — Pre-Push Public Hygiene author pre-check completed in `06-public-publishing-checklist.md` (zero exposures observed on local candidate tree and commits `9d12a40b6713e8fc42a915d680e37b24c105fa86..c84e2b1f09a763d548e210bcf671a325d9840e76`; independent Gate 1 hygiene review pending; PR submission, hosted CI, merge, and release remain separately `HELD` / `NOT RUN`).
 - **Boundary Confirmation:** Confirmed zero production systems, public pushes, PR creations, published release tags, excluded modules, or real user data were accessed or modified.
 
 `Signed: Assistant-Build | 2026-12-15`

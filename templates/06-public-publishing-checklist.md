@@ -16,6 +16,12 @@
 | **4. Public Merge Authorization** | May the exact reviewed PR head commit be merged into the protected target branch? | `AUTHORIZED` / `HELD` / `REJECTED` / `NOT APPLICABLE` | Eligible Non-Author Human Approver (distinct from tagging/distribution unless explicitly combined) |
 | **5. Final Release / Distribution Sign-Off (`03-human-release-signoff.md`)** | May the exact verified artifact/tag be released to production users? | `APPROVE` / `HOLD` / `REJECT` | Eligible Non-Author Human Approver meeting all 7 Mandatory Approval Conditions |
 
+### Gate 4 Merge-Commit & Squash-Commit Identity Rule
+
+- **Fast-forward merge:** Keeps the exact reviewed candidate commit SHA unchanged on the target branch.
+- **PR merge commit (preserving reviewed parent & identical tree):** When Gate 4 creates a merge commit whose second parent is the exact reviewed candidate commit and whose resulting Git tree SHA is **byte-identical** (zero file or artifact changes), record both the reviewed candidate commit SHA and the merge commit SHA (confirming identical tree SHA and approved merge-commit author/committer identity). No code re-review is required when the tree is unchanged.
+- **Squash, rebase, or any tree/artifact byte change:** If Gate 4 alters the Git tree SHA, changes any file or artifact SHA-256, or rewrites commits without preserving the reviewed commit identity, treat the result as a **new candidate** (`candidate-02/`) and verify/re-review before Gate 5.
+
 ### Fail-Closed Hygiene Outcome & `NOT APPLICABLE` Rule
 
 Every individual row below must use one explicit state: `PASS`, `FAIL`, `NOT RUN`, `NOT VERIFIED`, or `N/A` *(legitimately inapplicable at the current inspection stage only)*.
@@ -73,7 +79,7 @@ Inspect **every** artifact that will become public—not just `src/`. Do not wid
 | Source code and configuration files | `YES / NO` | `PASS / FAIL / NOT RUN / NOT VERIFIED / N/A` | `<Automated scan + manual review ref>` |
 | Tests, test fixtures, and sample data | `YES / NO` | `PASS / FAIL / NOT RUN / NOT VERIFIED / N/A` | `<Confirm synthetic fixtures only>` |
 | Documentation, READMEs, examples, and docs site output | `YES / NO` | `PASS / FAIL / NOT RUN / NOT VERIFIED / N/A` | `<Verify links, accurate claims, no private refs>` |
-| Commit messages, PR title/body, branch/tag names, and release notes | `YES / NO` | `PASS / FAIL / NOT RUN / NOT VERIFIED / N/A` | `<Confirm no internal task IDs or agent handoff text; if PR/release text not yet created, mark N/A with Gate 2 / Gate 4 re-verify trigger>` |
+| Commit messages, PR title/body, branch/tag names, and release notes | `YES / NO` | `PASS / FAIL / NOT RUN / NOT VERIFIED / N/A` | `<Confirm no internal task IDs or agent handoff text; if not yet created, mark N/A with exact trigger: Gate 2 (PR title/body), Gate 4 (merge commit metadata), Gate 5 (release notes & tag metadata)>` |
 | Generated files (lockfiles, manifests, build outputs, release archives) | `YES / NO` | `PASS / FAIL / NOT RUN / NOT VERIFIED / N/A` | `<Verify no embedded local paths or private URLs>` |
 
 ---

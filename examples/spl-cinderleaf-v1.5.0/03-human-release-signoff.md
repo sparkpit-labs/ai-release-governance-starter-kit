@@ -17,7 +17,7 @@
 | **Code Review Outcome** | `PASS` |
 | **Required Verification** | `INCOMPLETE` |
 | **Unresolved Release Blockers** | `F-01` (`T-04` missing), `F-02` (`RB-01` rollback missing) |
-| **Public Hygiene Verification (`06`)** | `PASS` *(local tree & commits `9d12a40b6713e8fc42a915d680e37b24c105fa86..c84e2b1f09a763d548e210bcf671a325d9840e76`; advisory hygiene only — PR/release metadata marked `N/A` pre-push and must be verified before Gate 2 / Gate 4)* |
+| **Public Hygiene Verification (`06`)** | `PASS` *(local tree & commits `9d12a40b6713e8fc42a915d680e37b24c105fa86..c84e2b1f09a763d548e210bcf671a325d9840e76`; advisory hygiene only — PR title/body, merge metadata, and release notes marked `N/A` pre-push and must be verified before Gates 2, 4, and 5 respectively)* |
 | **Public Push / PR Authorization** | `HELD` *(no public push or PR authorized yet)* |
 | **Hosted Verification (Post-PR CI)** | `NOT RUN` *(no public PR opened)* |
 | **Public Merge Authorization** | `HELD` |
@@ -70,7 +70,7 @@ No public push, PR submission, merge to `main`, release tag, or public distribut
 6. Execute the **rollback recovery test (`RB-01`)** on the isolated Windows 11 test profile upgraded to `SPLC-150-C01`: verify the restored `SPL-Cinderleaf-1.4.2-win-x64.exe` 64-char SHA-256 (`5a16ce9037d8b214f690ac52e18374bd209cf865ab471390d6e852cf1047ba39`), downgrade the `v1.5.0` test profile to `v1.4.2`, restore `settings.json.v142.bak`, and confirm clean launch, full access to all 10 synthetic notes, and exact restoration of the recorded custom preferences. Record the rollback test result (`PASS` required; `FAIL`, `NOT RUN`, or `NOT VERIFIED` means `HOLD`) and raw evidence.
 7. Attach the pre/post settings comparison table, execution log, rollback test result and evidence, and supporting evidence to the `candidate-01/` record, and log the verified delivery in `04-project-logbook.md`.
 8. Submit the new raw evidence to an independent non-author reviewer to inspect and sign the **Append-Only Evidence Addendum** in `REV-014`—confirming identical `SPLC-150-C01` bytes (`c84e2b1f09a763d548e210bcf671a325d9840e76` and `7b4e921da602fc3851b790e4c6a82d135f09bc74e2186a93d5074ec86fb091a2`), carried-forward `Code Review = PASS` with zero contradiction to `REV-014`, `Required Verification = COMPLETE`, and `Unresolved Release Blockers = NONE`.
-9. Follow the separate public gates in order before shipping: obtain written Push / PR Authorization (Gate 2), verify any hosted post-PR checks (Gate 3) and final PR/release-note hygiene in `06-public-publishing-checklist.md`, obtain Public Merge Authorization (Gate 4), preserve this `HOLD` record untouched, and append a new dated human release decision below confirming all seven Mandatory Production Approval Eligibility conditions (Gate 5).
+9. Follow the separate public gates in order before shipping: obtain written Push / PR Authorization (Gate 2) with PR title/body verified, verify any hosted post-PR checks (Gate 3), obtain Public Merge Authorization (Gate 4) with merge-commit metadata verified, preserve this `HOLD` record untouched, verify release notes and tag metadata, and append a new dated human release decision below confirming all seven Mandatory Production Approval Eligibility conditions (Gate 5).
 
 ## Same-Version Rebuild & Replacement Rule
 *(Follows the Candidate Replacement & Rebuild Rules in `README.md`.)*
@@ -123,4 +123,4 @@ SHA-256 (64-char):
 
 ## Append-Only Subsequent Human Decision (Identical Candidate Bytes Only)
 
-*Status: No subsequent decision appended yet. Reserved strictly for reconsidering `SPLC-150-C01` after `T-04` and `RB-01` pass on identical bytes, an independent reviewer signs `REV-014`'s eligible Append-Only Evidence Addendum, Gates 2–4 complete with final PR/release metadata verified in `06-public-publishing-checklist.md`, and all seven Mandatory Production Approval Eligibility conditions are explicitly verified and recorded (a subsequent decision cannot bypass initial approval requirements). Original `HOLD` above remains permanently preserved.*
+*Status: No subsequent decision appended yet. Reserved strictly for reconsidering `SPLC-150-C01` after `T-04` and `RB-01` pass on identical bytes, an independent reviewer signs `REV-014`'s eligible Append-Only Evidence Addendum, Gates 2–4 complete with PR title/body (Gate 2), merge metadata (Gate 4), and release notes/tag metadata (Gate 5) verified in `06-public-publishing-checklist.md`, and all seven Mandatory Production Approval Eligibility conditions are explicitly verified and recorded (a subsequent decision cannot bypass initial approval requirements). Original `HOLD` above remains permanently preserved.*
