@@ -60,6 +60,7 @@ Applies identically to **both** the initial decision above and any append-only s
 
 - **Verification Environment:** `<Platform(s) — Isolated Non-Production Test / CI>`
 - **Intended Deployment Environment:** `<Platform(s) — PRODUCTION>`
+- **Gate 4 Merge-Commit Identity (If Merged Before Gate 5):** `<If Gate 4 produced a PR merge commit preserving the exact reviewed commit as parent with an identical Git tree SHA and zero file/artifact byte changes, record the merge commit 40-char SHA and identical tree SHA here alongside the reviewed commit above; if Gate 4 altered the Git tree SHA, changed any file or artifact SHA-256, or used a squash or rebase that did not preserve the reviewed commit identity (even if the Git tree SHA is identical), treat the result as a new candidate (candidate-02/) and verify/re-review before Gate 5 instead.>`
 
 ## Decision Rationale
 <2–4 sentences explaining why this exact candidate is approved, held, or rejected. Explicitly state whether public branch push / PR submission, merging, tagging, or distribution is authorized or prohibited.>

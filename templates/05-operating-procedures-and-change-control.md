@@ -6,7 +6,7 @@
 
 ## Active Holds & Stop Orders (Effective Immediately)
 
-> Record dated operational pauses or overrides here so every new session sees them immediately without rewriting historical procedure text below.
+> Record dated operational pauses, holds, or stop orders here so every new session sees them immediately without rewriting historical procedure text below.
 
 - **Status:** `None active` *(or list dated Stop Order, exact restriction, and written resume condition)*
 
@@ -75,7 +75,7 @@ Emergency deviations are strictly bounded, documented variances for acute operat
   2. **Independent Non-Author Review:** Never bypass independent non-author review of code changes, release candidates, or procedure changes.
   3. **Active Stop Orders & Holds:** An emergency deviation can **never** override, suspend, or weaken an active Stop Order or explicit Hold listed at the top of this procedure or in the project logbook.
   4. **Secret, Credential & Privacy Protection:** Zero exposure of credentials, secrets, personal data, or private records; `06-public-publishing-checklist.md` Stop-and-Report-Privately rules are never weakened or waived.
-  5. **Human Release Authority, Honest Evidence & Immutable History:** Production release and public merges still require explicit written non-author human authorization (`03-human-release-signoff.md`), honest recording of all check states (`PASS` / `FAIL` / `NOT RUN` / `NOT VERIFIED`) and rollback status (`RB-01`), zero weakening or deletion of tests, and zero deletion or overwriting of prior `HOLD` decisions, logbook entries, historical signatures, or published release tags.
+  5. **Human Release Authority, Mandatory Approval Conditions, Tested Rollback & Immutable History:** Public merges and production release each still require explicit written non-author human authorization. Production release also requires all seven Mandatory Production Approval Eligibility conditions and tested, independently verified rollback readiness (`RB-01 = PASS`). Production release sign-off (`03-human-release-signoff.md`), honest recording of all check states (`PASS` / `FAIL` / `NOT RUN` / `NOT VERIFIED`), zero weakening or deletion of tests, and zero deletion or overwriting of prior `HOLD` decisions, logbook entries, historical signatures, or published release tags remain mandatory.
 - **Hard Expiration, Auto-Termination & Non-Permanence:**
   - Every emergency deviation carries an explicit start timestamp and hard expiration timestamp of **at most 7 calendar days** (shorter whenever practical) with **no silent renewal**.
   - **What Happens Upon Expiration:** At the hard expiration timestamp, the deviation **automatically terminates** and control immediately reverts to the confirmed baseline procedure with **zero grace period**. Any continued reliance on the varied practice after expiration is an unauthorized policy violation requiring immediate stop-work until either (a) closed with documented restoration evidence proving full return to baseline, or (b) formally approved and promoted through the full Part 2 Change Request + 4-Vector Impact Study + Independent Non-Author Review + Written Non-Author Human Approval workflow.
@@ -89,7 +89,7 @@ Emergency deviations are strictly bounded, documented variances for acute operat
 - **Incident Trigger:** `<Exact acute outage, security event, or integrity threat>`
 - **Permitted Narrow Scope & Clause Varied:** `<Single specific procedural clause temporarily varied; never a blanket waiver>`
 - **Compensating Controls:** `<Active containment/mitigation controls during variance>`
-- **Non-Waivable Safeguards Confirmed Intact:** `YES` (unconditional non-author approval, independent review, active Stop Orders/Holds, secret/privacy protection, human release authority, honest evidence, immutable history)
+- **Non-Waivable Safeguards Confirmed Intact:** `YES` (unconditional non-author approval, independent review, active Stop Orders/Holds, secret/privacy protection, human release authority & all 7 approval conditions, tested rollback `RB-01`, honest evidence, immutable history)
 - **Start Timestamp (Beginning):** `YYYY-MM-DD HH:MM TZ`
 - **Hard Expiration Timestamp (<= 7 calendar days; auto-terminates with zero grace period):** `YYYY-MM-DD HH:MM TZ`
 - **Restoration Steps & Required Post-Incident Evidence:** `<Exact steps and logs proving return to baseline at or before expiration>`
@@ -112,7 +112,7 @@ Emergency deviations are strictly bounded, documented variances for acute operat
 | Field | Value |
 | :--- | :--- |
 | **Change Request ID** | `<CR-ID>` |
-| **Status** | `UNCONFIRMED DRAFT` / `IN REVIEW` / `APPROVED & PROMOTED` / `WITHDRAWN` |
+| **Status** | `UNCONFIRMED DRAFT` / `IN REVIEW` / `HOLD` / `APPROVED & PROMOTED` / `WITHDRAWN` |
 | **Target Document & Current Version** | `<PROC-01 vX.Y>` |
 | **Proposed Version** | `<vX.Y+1-draft (minor) / vX+1.0-draft (major)>` |
 | **Requesting Author** | `<Author Name or Role>` |

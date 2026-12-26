@@ -47,12 +47,12 @@ Use explicit states only: `PASS`, `FAIL`, `NOT RUN`, or `NOT VERIFIED`. Always d
 
 | Review Area / Check | Result | Verification Basis | Independent Evidence Observed |
 | :--- | :--- | :--- | :--- |
-| **Candidate identity match** | `PASS / FAIL` | `Independently Reproduced / Raw Log Inspected` | `<Confirm 40-char commit, filename, and 64-char SHA-256 match manifest and Work Order>` |
-| **Scope & boundaries** | `PASS / FAIL` | `Independently Reproduced` | `<Confirm diff stays inside Included items; zero Excluded or protected-asset edits>` |
-| **Correctness & edge cases** | `PASS / FAIL` | `Independently Reproduced` | `<Inspect logic, failure modes, and input safety>` |
-| **Privacy & public-surface hygiene** | `PASS / FAIL` | `Independently Reproduced` | `<Confirm zero credentials, secrets, local private paths, internal signatures, or real user data; cite 06-public-publishing-checklist.md hygiene outcome only if public>` |
-| **Test integrity** | `PASS / FAIL` | `Independently Reproduced` | `<Confirm existing tests were not weakened, skipped, or deleted>` |
-| **Test vs. Production separation** | `PASS / FAIL` | `Raw Log Inspected / Independently Reproduced` | `<Confirm non-production verification environment and synthetic data only>` |
+| **Candidate identity match** | `PASS / FAIL / NOT RUN / NOT VERIFIED` | `Independently Reproduced / Raw Log Inspected / Not Verified` | `<Confirm 40-char commit, filename, and 64-char SHA-256 match manifest and Work Order>` |
+| **Scope & boundaries** | `PASS / FAIL / NOT RUN / NOT VERIFIED` | `Independently Reproduced / Not Verified` | `<Confirm diff stays inside Included items; zero Excluded or protected-asset edits>` |
+| **Correctness & edge cases** | `PASS / FAIL / NOT RUN / NOT VERIFIED` | `Independently Reproduced / Not Verified` | `<Inspect logic, failure modes, and input safety>` |
+| **Privacy & public-surface hygiene** | `PASS / FAIL / NOT RUN / NOT VERIFIED` | `Independently Reproduced / Not Verified` | `<Confirm zero credentials, secrets, local private paths, internal signatures, or real user data; cite 06-public-publishing-checklist.md hygiene outcome only if public>` |
+| **Test integrity** | `PASS / FAIL / NOT RUN / NOT VERIFIED` | `Independently Reproduced / Not Verified` | `<Confirm existing tests were not weakened, skipped, or deleted>` |
+| **Test vs. Production separation** | `PASS / FAIL / NOT RUN / NOT VERIFIED` | `Raw Log Inspected / Independently Reproduced / Not Verified` | `<Confirm non-production verification environment and synthetic data only>` |
 | **Required check `T-01`** | `PASS / FAIL / NOT RUN / NOT VERIFIED` | `Independently Reproduced / Raw Log Inspected / Builder-Reported Only / Not Verified` | `<Observed build manifest and hash evidence>` |
 | **Required check `T-02`** | `PASS / FAIL / NOT RUN / NOT VERIFIED` | `Independently Reproduced / Raw Log Inspected / Builder-Reported Only / Not Verified` | `<Observed test suite evidence and exact counts>` |
 | **Required check `T-03`** | `PASS / FAIL / NOT RUN / NOT VERIFIED` | `Independently Reproduced / Raw Log Inspected / Builder-Reported Only / Not Verified` | `<Observed smoke check evidence>` |

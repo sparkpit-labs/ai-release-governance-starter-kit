@@ -18,7 +18,7 @@
 | **Candidate Head Commit (40-char)** | `c84e2b1f09a763d548e210bcf671a325d9840e76` |
 | **Hygiene Checked By** | `Assistant-Build` |
 | **Hygiene Independently Reviewed By** | `Assistant-Review` |
-| **Public Hygiene Verification Outcome (Gate 1)** | `PASS` *(Pre-Push stage: local candidate tree + commits `9d12a40b6713e8fc42a915d680e37b24c105fa86..c84e2b1f09a763d548e210bcf671a325d9840e76` clean; not-yet-created PR body & release notes marked justified `N/A` below with Gate 2 / Gate 4 verification trigger)* |
+| **Public Hygiene Verification Outcome (Gate 1)** | `PASS` *(Pre-Push stage: local candidate tree + commits `9d12a40b6713e8fc42a915d680e37b24c105fa86..c84e2b1f09a763d548e210bcf671a325d9840e76` clean; not-yet-created PR body, merge metadata, and release notes marked justified `N/A` below with Gate 2 / Gate 4 / Gate 5 verification triggers)* |
 | **Date** | `2026-12-15` |
 
 ---
@@ -45,7 +45,7 @@ git log --format='%H %an <%ae> | %cn <%ce>' 9d12a40b6713e8fc42a915d680e37b24c105
 | Tests, test fixtures, and sample data | `YES` | `PASS` | All 6 new tests use synthetic notes and synthetic local image paths only. |
 | Documentation, READMEs, and examples | `YES` | `PASS` | Verified user-facing export docs contain accurate offline behavior and zero unverified upgrade claims. |
 | Commit messages and branch name (`feat/html-export`) | `YES` | `PASS` | All 3 commit messages and branch name contain zero internal work-order IDs, agent handoff notes, or internal signatures. |
-| PR title/body, merge commit metadata, and release notes | `NO` | `N/A` | Justified Pre-Push `N/A`: no PR, merge commit, or release draft exists yet. **Mandatory trigger:** verify before Gate 2 (PR open) and Gate 4 (Merge). |
+| PR title/body, merge commit metadata, and release notes | `NO` | `N/A` | Justified Pre-Push `N/A`: no PR, merge commit, or release draft exists yet. **Mandatory triggers:** verify PR title/body before Gate 2 (PR open), merge commit metadata before Gate 4 (Merge), and release notes/tag metadata before Gate 5 (Final Release). |
 | Generated files (lockfiles, manifests, installer build metadata) | `YES` | `PASS` | Confirmed Build 482 manifest and installer strings contain no local build-machine usernames or private paths. |
 
 ---
@@ -75,7 +75,7 @@ git log --format='%H %an <%ae> | %cn <%ce>' 9d12a40b6713e8fc42a915d680e37b24c105
 ## 5. Hygiene Verification Sign-Off & Separate Public-Gate Status
 
 - **Public Hygiene Verification Outcome (Gate 1 Only):** `PASS`
-- **Scope Verified:** Pre-Push stage — local candidate tree, Build 482 manifest/installer strings, and commits `9d12a40b6713e8fc42a915d680e37b24c105fa86..c84e2b1f09a763d548e210bcf671a325d9840e76`. Justified `N/A`: PR title/body, merge commit metadata, and release notes do not exist yet and must be verified before Gate 2 (PR open) and Gate 4 (Merge).
+- **Scope Verified:** Pre-Push stage — local candidate tree, Build 482 manifest/installer strings, and commits `9d12a40b6713e8fc42a915d680e37b24c105fa86..c84e2b1f09a763d548e210bcf671a325d9840e76`. Justified `N/A`: PR title/body, merge commit metadata, and release notes do not exist yet and must be verified before Gate 2 (PR open), Gate 4 (Merge), and Gate 5 (Final Release) respectively.
 - **Unresolved Hygiene Exposures:** `NONE`
 - **Recorded In Private Logbook:** `04-project-logbook.md` (`LOG-002`, `LOG-003`, `LOG-004`)
 
